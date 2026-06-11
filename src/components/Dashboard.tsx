@@ -16,7 +16,6 @@ import {
   AccessTimeOutlined,
   PeopleOutlined,
   ArrowForwardOutlined,
-  FiberManualRecord,
 } from "@mui/icons-material";
 import type { Answer, Report } from "../types";
 
@@ -52,10 +51,12 @@ function StatCard({ label, value, icon, highlight }: StatCardProps) {
       </Box>
       <Typography
         variant="h4"
-        fontWeight={700}
-        color={highlight ? "primary.main" : "text.primary"}
-        lineHeight={1}
-        mb={0.5}
+        sx={{
+          fontWeight: 700,
+          color: highlight ? "primary.main" : "text.primary",
+          lineHeight: 1,
+          mb: 0.5,
+        }}
       >
         {value}
       </Typography>
@@ -189,8 +190,7 @@ export function Dashboard({ reports, answers, onNavigate }: DashboardProps) {
                     <ListItemText
                       primary={r.title}
                       secondary={r.category}
-                      primaryTypographyProps={{ fontSize: 13, fontWeight: 500 }}
-                      secondaryTypographyProps={{ fontSize: 11 }}
+                      slotProps={{ primary: { style: { fontSize: 13, fontWeight: 500 } }, secondary: { style: { fontSize: 11 } } }}
                     />
                     <Chip
                       label={days <= 0 ? "期限切れ" : `あと${days}日`}
@@ -265,8 +265,7 @@ export function Dashboard({ reports, answers, onNavigate }: DashboardProps) {
                   <ListItemText
                     primary={a.reportTitle}
                     secondary={`${a.answeredAt.toLocaleDateString("ja-JP")} ${a.answeredAt.toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" })}`}
-                    primaryTypographyProps={{ fontSize: 13, fontWeight: 500 }}
-                    secondaryTypographyProps={{ fontSize: 11 }}
+                    slotProps={{ primary: { style: { fontSize: 13, fontWeight: 500 } }, secondary: { style: { fontSize: 11 } } }}
                   />
                   <Chip label="回答済" size="small" color="success" variant="outlined" />
                 </ListItemButton>

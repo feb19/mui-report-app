@@ -59,13 +59,11 @@ export function Navigation({ currentView, pendingCount, onNavigate }: Navigation
       <Box sx={{ px: 2, py: 2.5 }}>
         <Typography
           variant="subtitle1"
-          fontWeight={700}
-          color="primary.main"
-          lineHeight={1.3}
+          sx={{ fontWeight: 700, color: "primary.main", lineHeight: 1.3 }}
         >
           ReportHub
         </Typography>
-        <Typography variant="caption" color="text.secondary" display="block">
+        <Typography variant="caption" sx={{ color: "text.secondary", display: "block" }}>
           レポート管理システム
         </Typography>
       </Box>
@@ -99,10 +97,14 @@ export function Navigation({ currentView, pendingCount, onNavigate }: Navigation
               </ListItemIcon>
               <ListItemText
                 primary={item.label}
-                primaryTypographyProps={{
-                  fontSize: 13,
-                  fontWeight: active ? 600 : 500,
-                  color: active ? "primary.main" : "text.primary",
+                slotProps={{
+                  primary: {
+                    style: {
+                      fontSize: 13,
+                      fontWeight: active ? 600 : 500,
+                      color: active ? "var(--mui-palette-primary-main)" : undefined,
+                    },
+                  },
                 }}
               />
             </ListItemButton>

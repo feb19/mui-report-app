@@ -144,7 +144,7 @@ export function ResultDetail({ answer, onBack }: ResultDetailProps) {
                 borderColor: "divider",
               }}
             >
-              <Box color="primary.main" display="flex" alignItems="center">
+              <Box sx={{ color: "primary.main", display: "flex", alignItems: "center" }}>
                 {questionTypeIcon[item.questionType]}
               </Box>
               <Typography

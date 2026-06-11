@@ -200,7 +200,7 @@ export function AnswerForm({ report, onSubmit, onBack }: AnswerFormProps) {
               </Typography>
               <Typography variant="subtitle2" sx={{ fontSize: "0.95rem", mb: 2 }}>
                 {q.text}
-                <Box component="span" color="error.main" ml={0.5}>
+                <Box component="span" sx={{ color: "error.main", ml: 0.5 }}>
                   *
                 </Box>
               </Typography>

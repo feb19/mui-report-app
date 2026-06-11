@@ -73,12 +73,14 @@ export function ReportList({ reports, onSelectReport }: ReportListProps) {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           sx={{ flex: 1, minWidth: 200, maxWidth: 320 }}
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchOutlined fontSize="small" color="action" />
-              </InputAdornment>
-            ),
+          slotProps={{
+            input: {
+              startAdornment: (
+                <InputAdornment position="start">
+                  <SearchOutlined fontSize="small" color="action" />
+                </InputAdornment>
+              ),
+            },
           }}
         />
         <FormControl size="small" sx={{ minWidth: 160 }}>
@@ -117,7 +119,7 @@ export function ReportList({ reports, onSelectReport }: ReportListProps) {
           }}
         >
           <AssignmentOutlined sx={{ fontSize: 48, color: "text.disabled" }} />
-          <Typography variant="body1" color="text.secondary" fontWeight={500}>
+          <Typography variant="body1" sx={{ color: "text.secondary", fontWeight: 500 }}>
             レポートが見つかりません
           </Typography>
           <Typography variant="body2" color="text.disabled">
